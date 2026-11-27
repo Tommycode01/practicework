@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Sales Assistant</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-icon">S</span>
+            <span>Shop<span class="brand-light">Assist</span></span>
+        </a>
+        <span class="demo-badge">DEMO MODE</span>
+    </header>
+
+    <main class="layout">
+        <section class="main-panel">
+            <div class="page-heading">
+                <div>
+                    <p class="eyebrow">SALES TERMINAL</p>
+                    <h1>New sale</h1>
+                    <p class="muted">Tap a product to add it to the sale.</p>
+                </div>
+            </div>
+
+            <div class="mode-switch" aria-label="Checkout method">
+                <button class="mode-btn active" data-mode="items">
+                    Itemized sale
+                </button>
+                <button class="mode-btn" data-mode="total">
+                    Total only
+                </button>
+            </div>
+
+            <section id="items-mode">
+                <label class="search-box">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="search" type="search"
+                           placeholder="Search products..."
+                           autocomplete="off">
+                    <kbd>/</kbd>
+                </label>
+
+                <div id="categories" class="categories"></div>
+                <div id="products" class="products"></div>
+            </section>
+
+            <section id="total-mode" hidden>
+                <div class="quick-entry">
+                    <h2>Record a total-only sale</h2>
+                    <p class="muted">
+                        Use this when you already know the final amount.
+                        No individual products will be recorded.
+                    </p>
+                    <label for="total-input">Sale amount (₦)</label>
+                    <input id="total-input" type="number"
+                           min="0.01" step="0.01"
+                           inputmode="decimal"
+                           placeholder="e.g. 2500">
+                </div>
+            </section>
+        </section>
+
+        <aside class="cart-panel">
+            <div class="cart-heading">
+                <div>
+                    <h2>Current sale</h2>
+                    <p class="muted" id="cart-count">0 items</p>
+                </div>
+                <button id="clear-cart" class="text-btn">Clear</button>
+            </div>
+
+            <div id="cart" class="cart-list">
+                <div class="empty-state">
+                    <span class="empty-icon">＋</span>
+                    <p>Your sale is empty</p>
+                    <small>Add products to get started.</small>
+                </div>
+            </div>
+
+            <div class="totals">
+                <div class="total-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₦0.00</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span>Total due</span>
+                    <span id="grand-total">₦0.00</span>
+                </div>
+            </div>
+
+            <button id="checkout" class="checkout-btn">
+                Complete sale →
+            </button>
+            <p class="fine-print">
+                Demo only: sales are not saved yet.
+            </p>
+            <div id="message" class="message" role="status"
+                 aria-live="polite"></div>
+        </aside>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
